@@ -1,0 +1,920 @@
+/* --- 1. Design System Variables --- */
+:root {
+    /* Colors */
+    --color-primary: #1E40AF;       /* Deep Blue */
+    --color-primary-dark: #1E3A8A;  /* Dark Blue (Footer) */
+    --color-text: #374151;          /* Charcoal Grey */
+    --color-accent: #F97316;        /* Vibrant Orange */
+    --color-background-white: #FFFFFF;
+    --color-background-lightgrey: #F9FAFB;
+
+    /* Typography */
+    --font-family-sans: 'Inter', sans-serif;
+    --font-size-h1: 4rem;       /* 64px */
+    --font-size-h2: 3rem;       /* 48px */
+    --font-size-h3: 2rem;       /* 32px */
+    --font-size-h4: 1.5rem;     /* 24px */
+    --font-size-body: 1.125rem; /* 18px */
+    --line-height-body: 1.7;
+
+    /* Spacing & Effects */
+    --spacing-section: 6.25rem; /* 100px */
+    --spacing-padding: 3.75rem; /* 60px */
+    --border-radius: 0.75rem;   /* 12px */
+    --shadow-subtle: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lift: 0 10px 20px rgba(0, 0, 0, 0.2);
+
+    /* Transitions */
+    --transition-speed: 0.3s;
+}
+
+/* --- 2. Global Resets and Base Styles --- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family-sans);
+    color: var(--color-text);
+    background-color: var(--color-background-white);
+    line-height: var(--line-height-body);
+}
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1.5rem; /* 24px padding on sides for smaller screens */
+}
+
+/* --- 3. Typography and Headings --- */
+h1, h2, h3, h4 {
+    color: var(--color-text);
+    margin-bottom: 0.5em;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+h1 { font-size: var(--font-size-h1); }
+h2 { font-size: var(--font-size-h2); }
+h3 { font-size: var(--font-size-h3); }
+h4 { font-size: var(--font-size-h4); font-weight: 700; }
+
+p {
+    margin-bottom: 1em;
+    font-size: var(--font-size-body);
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color var(--transition-speed);
+}
+
+a:hover {
+    color: var(--color-accent);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--color-primary);
+}
+
+.logo strong {
+    color: var(--color-accent); /* BOLD is being styled with a different color */
+    font-weight: inherit;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    position: relative;
+}
+
+/* --- 4. Buttons and General Utility Classes --- */
+.btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    transition: background-color var(--transition-speed), transform var(--transition-speed), box-shadow var(--transition-speed);
+    display: inline-block;
+}
+
+.btn-cta, .btn-search {
+    background-color: var(--color-accent);
+    color: var(--color-background-white);
+}
+
+.btn-cta:hover, .btn-search:hover {
+    background-color: #fff;
+    border: 2px solid #1E40AF; /* Slightly darker orange */
+    transform: scale(1.05);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+}
+
+.btn-outline:hover {
+    background-color: var(--color-primary);
+    color: var(--color-background-white);
+    transform: scale(1.05);
+}
+
+.light-grey-bg { background-color: var(--color-background-lightgrey); }
+.deep-blue-bg { background-color: var(--color-primary); color: var(--color-background-white); }
+.dark-blue-bg { background-color: var(--color-primary-dark); color: var(--color-background-lightgrey); }
+
+.section-padding { padding: var(--spacing-section) 0; }
+
+.centered-content {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.orange-text { color: var(--color-accent) !important; }
+
+/* --- 5. Header (Sticky) --- */
+#main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    background-color: var(--color-background-white);
+    transition: box-shadow var(--transition-speed), background-color var(--transition-speed);
+}
+
+#main-header.scrolled {
+    box-shadow: var(--shadow-subtle);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.main-nav ul li a {
+    color: var(--color-text);
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    margin: 0 0.5rem;
+}
+
+.main-nav ul li a:hover {
+    color: var(--color-accent);
+}
+
+.menu-toggle {
+    display: none; /* Hide on desktop */
+    font-size: 1.5rem;
+    background: none;
+    border: none;
+    color: var(--color-primary);
+    cursor: pointer;
+}
+
+/* --- 6. Hero Section (Animated) --- */
+.hero-section {
+    position: relative;
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    padding-top: 5rem; /* Space for sticky header */
+}
+
+.hero-image-placeholder {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #ccc; /* Placeholder color */
+    background-image: url(/images/hero.jpg); /* Conceptual Image Placeholder */
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: var(--color-background-white);
+    /* Animation: Subtle Ken Burns Zoom */
+    animation: kenBurnsZoom 20s ease-in-out infinite alternate;
+}
+
+@keyframes kenBurnsZoom {
+    0% { transform: scale(1.0); }
+    100% { transform: scale(1.1); }
+}
+
+.hero-bg-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 2;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+    color: var(--color-background-white);
+    max-width: 900px;
+}
+
+.hero-content h1 {
+    color: var(--color-background-white);
+    margin-bottom: 0.5rem;
+}
+
+.hero-content p {
+    font-size: var(--font-size-h4);
+    margin-bottom: 2.5rem;
+}
+
+/* Hero Content Animations */
+/* Fade-in headline with slide-up effect */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+@keyframes fadeInUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.delay-2 { animation-delay: 0.2s !important; }
+.delay-4 { animation-delay: 0.4s !important; }
+.delay-6 { animation-delay: 0.6s !important; }
+.delay-8 { animation-delay: 0.8s !important; }
+.delay-10 { animation-delay: 1.0s !important; }
+
+/* Booking Form */
+.booking-form {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: var(--border-radius);
+    padding: 1.5rem 2rem;
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-end;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.booking-form .form-group {
+    flex: 1;
+    text-align: left;
+}
+
+.booking-form label {
+    display: block;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: 0.4rem;
+    font-size: 0.9rem;
+}
+
+.booking-form input,
+.booking-form select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #D1D5DB;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    color: var(--color-text);
+    transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.booking-form input:focus,
+.booking-form select:focus {
+    border-color: var(--color-primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.3);
+}
+
+.booking-form .btn-search {
+    flex-shrink: 0;
+    padding: 0.9rem 2rem;
+    /* Pulsing effect for Search button */
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(249, 115, 22, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+}
+
+/* Stagger Fade-in for form elements (using generic fade-in animation) */
+.fade-in {
+    opacity: 0;
+    animation: fadeIn 0.5s ease-out forwards;
+}
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* --- 7. Layouts (Grids) --- */
+.grid-3-col {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-padding); /* Generous white space */
+}
+
+.grid-4-col {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    text-align: center;
+}
+
+/* --- 8. Cards and Sections --- */
+
+/* Featured Destinations Card */
+.card {
+    background-color: var(--color-background-white);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-subtle);
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+    padding-bottom: 1.5rem;
+}
+
+.card:hover {
+    transform: translateY(-5px); /* Lift effect */
+    box-shadow: var(--shadow-lift);
+}
+
+.destination-card h3 {
+    margin-top: 1rem;
+    margin-left: 1.5rem;
+}
+
+.card-desc {
+    font-size: 1rem;
+    color: #6B7280;
+    margin: 0 1.5rem 1rem 1.5rem;
+}
+
+.card-image-placeholder {
+    width: 100%;
+    padding-top: 75%; /* 4:3 Aspect Ratio */
+    background-color: #E5E7EB;
+    background-image: url(./images/bali.jpg); /* Conceptual Image Placeholder */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    color: var(--color-text);
+    margin-bottom: 0;
+    padding: 25% 1rem; /* Adjust padding for content inside placeholder */
+}
+
+
+
+.paris {
+    width: 100%;
+    padding-top: 75%; /* 4:3 Aspect Ratio */
+    background-color: #E5E7EB;
+    background-image: url(./images/paris.jpg); /* Conceptual Image Placeholder */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    color: var(--color-text);
+    margin-bottom: 0;
+    padding: 25% 1rem; /* Adjust padding for content inside placeholder */
+}
+
+.dubai {
+    width: 100%;
+    padding-top: 75%; /* 4:3 Aspect Ratio */
+    background-color: #E5E7EB;
+    background-image: url(./images/dubai.jpg); /* Conceptual Image Placeholder */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    color: var(--color-text);
+    margin-bottom: 0;
+    padding: 25% 1rem; /* Adjust padding for content inside placeholder */
+}
+
+.explore-link {
+    font-weight: 600;
+    margin-left: 1.5rem;
+    display: inline-block;
+}
+
+.explore-link i {
+    font-size: 0.8rem;
+    margin-left: 0.5rem;
+    transition: transform var(--transition-speed);
+}
+
+.explore-link:hover i {
+    transform: translateX(3px);
+}
+
+
+/* Why Choose Us Section */
+.feature-box {
+    padding: 2rem 1rem;
+    border-radius: var(--border-radius);
+    transition: background-color var(--transition-speed), transform var(--transition-speed);
+}
+
+.feature-box:hover {
+    background-color: var(--color-background-white);
+    box-shadow: var(--shadow-subtle);
+    transform: translateY(-3px);
+}
+
+.icon-lg {
+    font-size: 3rem;
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+}
+
+.feature-box h4 {
+    margin-bottom: 0;
+    color: var(--color-text);
+}
+
+/* Featured Hotels Section (Alternating Blocks) */
+.hotel-feature-block {
+    display: flex;
+    align-items: center;
+    margin-bottom: var(--spacing-padding);
+    gap: var(--spacing-padding);
+}
+
+.hotel-image-container {
+    flex: 1;
+}
+
+.hotel-image-placeholder {
+    width: 100%;
+    padding-top: 66.66%; /* Roughly 3:2 Aspect Ratio */
+    background-color: #E5E7EB;
+    border-radius: var(--border-radius);
+    background-image: url(./images/resort.jpg); /* Conceptual Image Placeholder */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+.mountain {
+    width: 100%;
+    padding-top: 66.66%; /* Roughly 3:2 Aspect Ratio */
+    background-color: #E5E7EB;
+    border-radius: var(--border-radius);
+    background-image: url(./images/mountan-view.jpg); /* Conceptual Image Placeholder */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+.skyline {
+    width: 100%;
+    padding-top: 66.66%; /* Roughly 3:2 Aspect Ratio */
+    background-color: #E5E7EB;
+    border-radius: var(--border-radius);
+    background-image: url(./images/sky-line.jpg); /* Conceptual Image Placeholder */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+
+.hotel-details {
+    flex: 1;
+}
+
+/* Alternating Layout: Image on Right */
+.hotel-feature-block.reverse {
+    flex-direction: row-reverse;
+}
+
+.hotel-details h3 {
+    font-size: var(--font-size-h3);
+    margin-top: 0;
+}
+
+.rating-stars i {
+    font-size: 1.25rem;
+    margin-right: 0.1rem;
+}
+
+.rating-text {
+    font-size: 1rem;
+    color: #6B7280;
+    margin-left: 0.5rem;
+}
+
+.price-tag {
+    font-size: var(--font-size-h4);
+    font-weight: 700;
+    color: var(--color-accent);
+    margin-top: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Customer Testimonials */
+.testimonial-grid {
+    gap: 2rem;
+}
+
+.testimonial-card {
+    padding: 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.profile-photo-placeholder {
+    width: 70px;
+    height: 70px;
+    /* background-color: #D1D5DB; */
+    background-image: url(./images/Emma.jpg);
+    background-position: center;
+    background-size: cover;
+    border-radius: 50%;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: var(--color-text);
+    flex-shrink: 0;
+    
+}
+.sarah {
+    width: 70px;
+    height: 70px;
+    /* background-color: #D1D5DB; */
+    background-image: url(./images/sarah.jpg);
+    background-position: center;
+    background-size: cover;
+    border-radius: 50%;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: var(--color-text);
+    flex-shrink: 0;
+    
+}
+
+.james {
+    width: 70px;
+    height: 70px;
+    /* background-color: #D1D5DB; */
+    background-image: url(./images/james.jpg);
+    background-position: center;
+    background-size: cover;
+    border-radius: 50%;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: var(--color-text);
+    flex-shrink: 0;
+    
+}
+
+.testimonial-card blockquote {
+    font-style: italic;
+    margin: 1rem 0;
+    font-size: 1.125rem;
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+.testimonial-card cite {
+    font-weight: 600;
+    font-style: normal;
+    color: var(--color-primary);
+    margin-top: 0.5rem;
+}
+
+/* Newsletter CTA */
+.newsletter-cta {
+    padding: var(--spacing-section) 0;
+    color: var(--color-background-white);
+    /* Subtle travel icon/pattern overlay conceptually achieved via gradient or background image */
+    background-image: linear-gradient(rgba(30, 64, 175, 0.85), rgba(30, 64, 175, 0.85)), url('placeholder_pattern.svg');
+    background-size: cover;
+    background-position: center;
+}
+
+.newsletter-cta h2 {
+    color: var(--color-background-white);
+}
+
+.newsletter-cta p {
+    font-size: var(--font-size-h4);
+    margin-bottom: 2rem;
+    font-weight: 300;
+}
+
+.newsletter-form {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.newsletter-form input[type="email"] {
+    flex-grow: 1;
+    padding: 0.9rem 1.5rem;
+    border-radius: 0.5rem;
+    border: none;
+    font-size: 1rem;
+}
+
+.newsletter-form .btn-cta {
+    padding: 0.9rem 2rem;
+    flex-shrink: 0;
+}
+
+/* --- 9. Footer --- */
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3rem;
+    padding: var(--spacing-padding) 1.5rem 1.5rem 1.5rem;
+}
+
+.footer-col h4 {
+    color: var(--color-background-white);
+    margin-bottom: 1.2rem;
+    font-weight: 600;
+}
+
+.footer-col a, .footer-col p {
+    color: var(--color-background-lightgrey);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.footer-col a:hover {
+    color: var(--color-accent);
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-logo {
+    color: var(--color-background-white);
+}
+
+.tagline {
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}
+
+.social-icons a {
+    font-size: 1.25rem;
+    margin-right: 1.2rem;
+    transition: color var(--transition-speed);
+}
+
+.social-icons a:hover {
+    color: var(--color-accent);
+}
+
+.copyright-desktop {
+    text-align: center;
+    padding: 1rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.875rem;
+}
+
+.copyright-mobile {
+    display: none; /* Hide on desktop */
+}
+
+/* --- 10. Scroll Animations (CSS Only) --- */
+.scroll-fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.scroll-fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Staggering for scroll elements */
+.scroll-fade-in.delay-2 { transition-delay: 0.15s; }
+.scroll-fade-in.delay-4 { transition-delay: 0.3s; }
+.scroll-fade-in.delay-6 { transition-delay: 0.45s; }
+.scroll-fade-in.delay-8 { transition-delay: 0.6s; }
+
+/* --- 11. Media Queries for Responsiveness --- */
+
+/* Tablet (768px - 1024px) */
+@media (max-width: 1024px) {
+    :root {
+        --font-size-h1: 3.5rem;
+        --font-size-h2: 2.5rem;
+        --font-size-body: 1rem;
+        --spacing-section: 5rem;
+        --spacing-padding: 3rem;
+    }
+
+    .booking-form {
+        flex-wrap: wrap;
+        padding: 1.5rem;
+        gap: 1rem;
+    }
+
+    .booking-form .form-group {
+        flex-basis: calc(50% - 0.5rem);
+    }
+    
+    .booking-form .btn-search {
+        flex-basis: 100%;
+        padding: 1rem 2rem;
+    }
+
+    .hotel-feature-block {
+        gap: 2rem;
+    }
+}
+
+/* Mobile (<= 767px) */
+@media (max-width: 767px) {
+    :root {
+        --font-size-h1: 2.5rem;
+        --font-size-h2: 2rem;
+        --font-size-h3: 1.5rem;
+        --font-size-body: 0.95rem;
+        --spacing-section: 3.5rem;
+    }
+
+    .header-content {
+        padding: 1rem 1.5rem;
+    }
+
+    .main-nav {
+        /* Mobile menu hidden by default */
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--color-background-white);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        display: none;
+        padding: 1rem 0;
+    }
+
+    .main-nav.active {
+        display: block;
+    }
+
+    .main-nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .main-nav ul li {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .main-nav ul li a {
+        display: block;
+        padding: 0.75rem;
+        margin: 0;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .btn-cta { /* Hide header CTA on mobile when menu is not active, relies on JS for better control */
+        display: none;
+    }
+    
+    /* Hero Section */
+    .hero-section {
+        height: 65vh;
+    }
+
+    .hero-content {
+        padding: 0 1rem;
+    }
+
+    .hero-content p {
+        font-size: 1.1rem;
+    }
+
+    .booking-form {
+        padding: 1rem;
+        gap: 0.75rem;
+    }
+
+    .booking-form .form-group {
+        flex-basis: 100%; /* Stack form inputs */
+    }
+
+    .grid-3-col, .grid-4-col {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    /* Featured Hotels */
+    .hotel-feature-block, .hotel-feature-block.reverse {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hotel-details {
+        padding: 0 1rem;
+    }
+
+    /* Newsletter */
+    .newsletter-form {
+        flex-direction: column;
+        align-items: center;
+        width: 80%;
+    }
+
+    .newsletter-form input[type="email"], .newsletter-form .btn-cta {
+        width: 100%;
+    }
+
+    /* Footer */
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        text-align: center;
+    }
+    
+    .footer-col ul {
+        padding: 0;
+    }
+
+    .social-icons {
+        margin-top: 1rem;
+    }
+
+    .copyright-desktop {
+        display: none;
+    }
+
+    .copyright-mobile {
+        display: block;
+        margin-top: 1rem;
+    }
+}

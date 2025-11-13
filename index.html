@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hotel & Motel | Your Perfect Stay Awaits</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header id="main-header">
+      <div class="container header-content">
+        <a href="#" class="logo">Hotel & Motel</a>
+        <nav class="main-nav">
+          <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#destinations">Destinations</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <a href="#" class="btn btn-cta">Book Now</a>
+        <button class="menu-toggle" aria-label="Toggle navigation">
+          &#9776;
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section id="hero" class="hero-section">
+        <div class="hero-bg-overlay"></div>
+        <div class="container hero-content">
+          <h1 class="fade-in-up">Your Perfect Stay Awaits</h1>
+          <p class="fade-in-up delay-2">
+            Discover exceptional hotels worldwide with a seamless booking
+            experience
+          </p>
+
+          <form class="booking-form">
+            <div class="form-group fade-in delay-4">
+              <label for="checkin">Check-in</label>
+              <input type="date" id="checkin" required />
+            </div>
+            <div class="form-group fade-in delay-6">
+              <label for="checkout">Check-out</label>
+              <input type="date" id="checkout" required />
+            </div>
+            <div class="form-group fade-in delay-8">
+              <label for="guests">Guests</label>
+              <select id="guests" required>
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4+">4+ Guests</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-search fade-in delay-10">
+              Search
+            </button>
+          </form>
+        </div>
+        <div class="hero-image-placeholder">
+          <!-- <img src="./images/hero.jpg" alt="" /> -->
+        </div>
+      </section>
+
+      <section id="destinations" class="section-padding">
+        <div class="container">
+          <h2 class="section-heading scroll-fade-in">Popular Destinations</h2>
+          <div class="grid-3-col">
+            <div class="card destination-card scroll-fade-in delay-2">
+              <div class="card-image-placeholder"></div>
+              <h3>Bali, Indonesia</h3>
+              <p class="card-desc">Tropical Paradise</p>
+              <a href="#" class="explore-link"
+                >Explore <i class="fas fa-chevron-right"></i
+              ></a>
+            </div>
+            <div class="card destination-card scroll-fade-in delay-4">
+              <div class="card-image-placeholder paris"></div>
+              <h3>Paris, France</h3>
+              <p class="card-desc">City of Lights</p>
+              <a href="#" class="explore-link"
+                >Explore <i class="fas fa-chevron-right"></i
+              ></a>
+            </div>
+            <div class="card destination-card scroll-fade-in delay-6">
+              <div class="card-image-placeholder dubai">
+                [Image of Burj Al Arab in Dubai]
+              </div>
+              <h3>Dubai, UAE</h3>
+              <p class="card-desc">Modern Luxury</p>
+              <a href="#" class="explore-link"
+                >Explore <i class="fas fa-chevron-right"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="why-us" class="section-padding light-grey-bg">
+        <div class="container">
+          <h2 class="section-heading scroll-fade-in">Why Book With Us</h2>
+          <div class="grid-4-col">
+            <div class="feature-box scroll-fade-in delay-2">
+              <i class="fas fa-dollar-sign icon-lg"></i>
+              <h4>Best Price Guarantee</h4>
+            </div>
+            <div class="feature-box scroll-fade-in delay-4">
+              <i class="fas fa-headset icon-lg"></i>
+              <h4>24/7 Customer Support</h4>
+            </div>
+            <div class="feature-box scroll-fade-in delay-6">
+              <i class="far fa-calendar-times icon-lg"></i>
+              <h4>Easy Cancellation</h4>
+            </div>
+            <div class="feature-box scroll-fade-in delay-8">
+              <i class="fas fa-star icon-lg"></i>
+              <h4>Verified Reviews</h4>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="featured-hotels" class="section-padding">
+        <div class="container">
+          <h2 class="section-heading scroll-fade-in">Handpicked Hotels</h2>
+
+          <div class="hotel-feature-block scroll-fade-in">
+            <div class="hotel-image-container left-image">
+              <div class="hotel-image-placeholder"></div>
+            </div>
+            <div class="hotel-details right-content">
+              <h3>The Ocean Pearl Resort</h3>
+              <div class="rating-stars">
+                <i class="fas fa-star orange-text"></i>
+                <i class="fas fa-star orange-text"></i>
+                <i class="fas fa-star orange-text"></i>
+                <i class="fas fa-star orange-text"></i>
+                <i class="fas fa-star orange-text"></i>
+                <span class="rating-text">5-star rating</span>
+              </div>
+              <p>
+                Experience true beachfront luxury with stunning ocean views and
+                world-class amenities. Your tropical escape starts here.
+              </p>
+              <p class="price-tag">**$299/night**</p>
+              <a href="#" class="btn btn-outline">View Details</a>
+            </div>
+          </div>
+
+          <div class="hotel-feature-block scroll-fade-in delay-2 reverse">
+            <div class="hotel-image-container right-image">
+              <div class="hotel-image-placeholder mountain"></div>
+            </div>
+            <div class="hotel-details left-content">
+              <h3>Mountain View Lodge</h3>
+              <div class="rating-stars">
+                <i class="fas fa-star orange-text"></i>
+                <i class="fas fa-star orange-text"></i>
+                <i class="fas fa-star orange-text"></i>
+                <i class="fas fa-star orange-text"></i>
+                <i class="fas fa-star-half-alt orange-text"></i>
+                <span class="rating-text">4.8-star</span>
+              </div>
+              <p>
+                A cozy retreat nestled high in the mountains. Perfect for nature
+                lovers seeking peace and breathtaking panoramic scenery.
+              </p>
+              <p class="price-tag">**$189/night**</p>
+              <a href="#" class="btn btn-outline">View Details</a>
+            </div>
+          </div>
+
+          <div class="hotel-feature-block scroll-fade-in delay-4">
+            <div class="hotel-image-container left-image">
+              <div class="hotel-image-placeholder skyline"></div>
+            </div>
+            <div class="hotel-details right-content">
+              <h3>Urban Skyline Hotel</h3>
+              <div class="rating-stars">
+                <i class="fas fa-star orange-text"></i>
+                <i class="fas fa-star orange-text"></i>
+                <i class="fas fa-star orange-text"></i>
+                <i class="fas fa-star orange-text"></i>
+                <i class="fas fa-star-half-alt orange-text"></i>
+                <span class="rating-text">4.9-star</span>
+              </div>
+              <p>
+                Located in the heart of the city, offering spectacular skyline
+                views and immediate access to business and entertainment hubs.
+              </p>
+              <p class="price-tag">**$249/night**</p>
+              <a href="#" class="btn btn-outline">View Details</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="testimonials" class="section-padding">
+        <div class="container">
+          <h2 class="section-heading scroll-fade-in">What Our Guests Say</h2>
+          <div class="grid-3-col testimonial-grid">
+            <div class="card testimonial-card scroll-fade-in delay-2">
+              <div class="profile-photo-placeholder sarah"></div>
+              <div class="rating-stars orange-text">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <blockquote>
+                "Absolutely seamless booking experience. The website was fast
+                and intuitive. Highly recommend!"
+              </blockquote>
+              <cite>— Sarah M.</cite>
+            </div>
+            <div class="card testimonial-card scroll-fade-in delay-4">
+              <div class="profile-photo-placeholder james"></div>
+              <div class="rating-stars orange-text">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <blockquote>
+                "Found the perfect hotel at an amazing price. The 'Why Choose
+                Us' features were spot on."
+              </blockquote>
+              <cite>— James L.</cite>
+            </div>
+            <div class="card testimonial-card scroll-fade-in delay-6">
+              <div class="profile-photo-placeholder emma"></div>
+              <div class="rating-stars orange-text">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <blockquote>
+                "Customer service was exceptional when I needed to adjust my
+                reservation. Truly 5-star service!"
+              </blockquote>
+              <cite>— Emma R.</cite>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="newsletter" class="newsletter-cta deep-blue-bg">
+        <div class="container centered-content scroll-fade-in">
+          <h2>Never Miss a Deal</h2>
+          <p>
+            Subscribe to our newsletter for exclusive offers and travel
+            inspiration
+          </p>
+          <form class="newsletter-form">
+            <input
+              type="email"
+              placeholder="Enter your email address"
+              required
+            />
+            <button type="submit" class="btn btn-cta">Subscribe</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact" class="dark-blue-bg">
+      <div class="container footer-grid">
+        <div class="footer-col">
+          <a href="#" class="logo footer-logo">Hotel & Motel</a>
+          <p class="tagline">Booking your dream stay, seamlessly.</p>
+          <p class="copyright-mobile">
+            &copy; 2025 Hotel & Motel. All rights reserved.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#destinations">Destinations</a></li>
+            <li><a href="#why-us">Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Info</h4>
+          <p>123 Hotel Ave, Global City, GS 10001</p>
+          <p>
+            Email:
+            <a href="mailto:info@hotelmotel.com">info@hotelmotel.com</a>
+          </p>
+          <p>Phone: (555) 123-4567</p>
+        </div>
+        <div class="footer-col">
+          <h4>Follow Us</h4>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="copyright-desktop">
+        <p>&copy; 2025 Hotel & Motel. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      // Simple class toggling for scroll effect and mobile menu
+      document.addEventListener("DOMContentLoaded", () => {
+        const header = document.getElementById("main-header");
+        const menuToggle = document.querySelector(".menu-toggle");
+        const mainNav = document.querySelector(".main-nav");
+
+        // Header shadow on scroll
+        window.addEventListener("scroll", () => {
+          if (window.scrollY > 50) {
+            header.classList.add("scrolled");
+          } else {
+            header.classList.remove("scrolled");
+          }
+        });
+
+        // Mobile menu toggle
+        menuToggle.addEventListener("click", () => {
+          mainNav.classList.toggle("active");
+        });
+
+        // Simple Scroll Fade-In Implementation (Simulating Intersection Observer)
+        const scrollElements = document.querySelectorAll(".scroll-fade-in");
+        const elementInView = (el, dividend = 1) => {
+          const elementTop = el.getBoundingClientRect().top;
+          return (
+            elementTop <=
+            (window.innerHeight || document.documentElement.clientHeight) /
+              dividend
+          );
+        };
+        const displayScrollElement = (element) => {
+          element.classList.add("visible");
+        };
+        const handleScrollAnimation = () => {
+          scrollElements.forEach((el) => {
+            if (elementInView(el, 1.25)) {
+              displayScrollElement(el);
+            }
+          });
+        };
+        window.addEventListener("scroll", handleScrollAnimation);
+        handleScrollAnimation(); // Initial check
+      });
+    </script>
+  </body>
+</html>
